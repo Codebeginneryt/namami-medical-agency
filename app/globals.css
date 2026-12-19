@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-wash text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent-soft text-navy;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-outfit), system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-[min(100%-2rem,1220px)];
+  }
+
+  .btn {
+    @apply inline-flex min-h-[38px] items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] border border-transparent px-4 py-2 text-[0.86rem] font-semibold tracking-wide transition duration-200 hover:-translate-y-px;
+  }
+
+  .btn-primary {
+    @apply bg-navy text-white shadow-btn hover:bg-navy-deep;
+  }
+
+  .btn-outline {
+    @apply border-line bg-white text-navy hover:border-navy hover:bg-soft;
+  }
+
+  .btn-ghost {
+    @apply border-white/30 bg-white/10 text-white hover:bg-white/20;
+  }
+
+  .btn-light {
+    @apply bg-white text-navy shadow-[0_4px_14px_rgba(0,0,0,0.12)] hover:bg-[#f3f7fb];
+  }
+
+  .btn-sm {
+    @apply min-h-8 rounded-md px-3 py-1.5 text-sm;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-accent;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-0.5 w-4 rounded-sm bg-accent;
+  }
+
+  .section-pad {
+    @apply py-20;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-line bg-white p-5 shadow-sm;
+  }
+
+  .chip {
+    @apply cursor-pointer rounded-lg border border-line bg-white px-3 py-1.5 text-sm font-semibold text-muted transition hover:border-navy hover:bg-navy hover:text-white;
+  }
+
+  .chip-active {
+    @apply border-navy bg-navy text-white;
+  }
+}

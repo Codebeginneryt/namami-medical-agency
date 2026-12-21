@@ -101,7 +101,7 @@ export default function Hero({ slides }) {
                 <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-accent-soft text-accent">
                   <stat.Icon size={16} />
                 </span>
-                <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 rounded-full border border-[#edf2f7] bg-white px-2.5 py-1.5">
+                <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 bg-white px-2.5 py-1.5">
                   <strong className="text-[0.98rem] font-extrabold tracking-tight text-navy">
                     {stat.value}
                   </strong>

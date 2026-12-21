@@ -129,14 +129,22 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-white/10 pt-5 text-sm text-white/50">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-sm text-white/50">
           <span>
             © {year} {siteConfig.name}. All rights reserved.
           </span>
-          <span>
-            Medicine wholesaler · {siteConfig.geo.locality},{" "}
-            {siteConfig.geo.region}
-          </span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link href="/terms" className="text-white/60 hover:text-white">
+              Terms & Conditions
+            </Link>
+            <Link href="/privacy" className="text-white/60 hover:text-white">
+              Privacy Policy
+            </Link>
+            <span>
+              Medicine wholesaler · {siteConfig.geo.locality},{" "}
+              {siteConfig.geo.region}
+            </span>
+          </div>
         </div>
       </div>
     </footer>

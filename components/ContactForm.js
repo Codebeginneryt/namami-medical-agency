@@ -1,17 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { IconWhatsApp } from "@/components/Icons";
+import { IconMail } from "@/components/Icons";
 import { siteConfig } from "@/data/site";
 
 export default function ContactForm() {
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
+  const [successMsg, setSuccessMsg] = useState("");
 
   async function onSubmit(e) {
     e.preventDefault();
     setStatus("loading");
     setError("");
+    setSuccessMsg("");
 
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
@@ -22,15 +24,24 @@ export default function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Something went wrong");
+
+      let json = {};
+      try {
+        json = await res.json();
+      } catch {
+        json = {};
+      }
+
+      if (!res.ok) {
+        throw new Error(json.error || "Something went wrong");
+      }
 
       setStatus("success");
+      setSuccessMsg(
+        json.message ||
+          "Enquiry sent successfully. Please check your email for confirmation."
+      );
       form.reset();
-
-      if (json.whatsappUrl) {
-        window.open(json.whatsappUrl, "_blank", "noopener,noreferrer");
-      }
     } catch (err) {
       setStatus("error");
       setError(err.message || "Failed to send. Please try WhatsApp.");
@@ -44,8 +55,8 @@ export default function ContactForm() {
     <form className="panel grid gap-4" onSubmit={onSubmit}>
       <h3 className="m-0 font-display text-lg text-navy">Send a wholesale enquiry</h3>
       <p className="m-0 text-sm text-muted">
-        We open WhatsApp with your message ready for {siteConfig.name} — fastest
-        way to confirm stock.
+        Submit this form and we will email {siteConfig.name}. You will also get
+        a confirmation email. For urgent stock, use WhatsApp.
       </p>
 
       <label className="grid gap-1.5 text-sm font-semibold text-navy">
@@ -64,10 +75,11 @@ export default function ContactForm() {
         />
       </label>
       <label className="grid gap-1.5 text-sm font-semibold text-navy">
-        Email (optional)
+        Email
         <input
           name="email"
           type="email"
+          required
           autoComplete="email"
           placeholder="you@example.com"
           className={fieldClass}
@@ -94,23 +106,30 @@ export default function ContactForm() {
 
       {status === "success" ? (
         <div className="rounded-xl border border-[#b7e0c8] bg-[#e7f6ef] px-4 py-3 text-[#1d6b3a]">
-          Enquiry prepared. WhatsApp should open — if not, use the floating
-          WhatsApp button.
+          {successMsg}
         </div>
       ) : null}
       {status === "error" ? (
         <div className="rounded-xl border border-[#f0c2c2] bg-[#fdeeee] px-4 py-3 text-[#9b2c2c]">
-          {error}
+          {error}{" "}
+          <a
+            href={siteConfig.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline"
+          >
+            WhatsApp us
+          </a>
         </div>
       ) : null}
 
       <button type="submit" className="btn btn-primary" disabled={status === "loading"}>
         {status === "loading" ? (
-          "Preparing…"
+          "Sending…"
         ) : (
           <>
-            <IconWhatsApp size={15} />
-            Send via WhatsApp
+            <IconMail size={15} />
+            Send enquiry
           </>
         )}
       </button>

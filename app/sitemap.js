@@ -3,7 +3,15 @@ import { siteConfig } from "@/data/site";
 
 export default function sitemap() {
   const base = siteConfig.url;
-  const staticRoutes = ["", "/about", "/products", "/catalog", "/contact"].map(
+  const staticRoutes = [
+    "",
+    "/about",
+    "/products",
+    "/catalog",
+    "/contact",
+    "/terms",
+    "/privacy",
+  ].map(
     (path) => ({
       url: `${base}${path || "/"}`,
       lastModified: new Date(),

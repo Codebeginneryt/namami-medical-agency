@@ -2,6 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   trailingSlash: false,
+  // Avoid worker SIGTERM when many product pages generate in parallel
+  staticPageGenerationTimeout: 180,
   images: {
     formats: ["image/webp", "image/avif"],
     deviceSizes: [640, 750, 828, 1080],

@@ -292,8 +292,8 @@ export default function HomePage() {
         <div className="container-site">
           <SectionHead
             eyebrow="Service area"
-            title="Serving Palwal and nearby markets"
-            text="Chemists and clinics across these areas regularly source from Namami Medical Agency."
+            title="Serving Palwal, Delhi NCR and nearby markets"
+            text="Chemists, clinics, sub stockists and super stockists across these areas regularly source from Namami Medical Agency."
           />
           <div className="mb-5 flex flex-wrap gap-2">
             {siteConfig.serviceAreas.map((area) => (

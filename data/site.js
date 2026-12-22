@@ -53,6 +53,14 @@ export const siteConfig = {
     "Ballabgarh",
     "Faridabad outskirts",
     "Nuh border towns",
+    "Delhi NCR",
+    "Delhi",
+    "Sonipat",
+    "Panipat",
+    "Karnal",
+    "Ambala",
+    "Chandigarh",
+    "Punjab",
   ],
 };
 
@@ -79,6 +87,10 @@ export const faqs = [
   {
     q: "Is Namami Medical Agency a wholesale distributor?",
     a: "Yes. We supply chemists, clinics and hospitals from our Palwal godown with GST billing. Retail walk-in patients should prefer a local pharmacy.",
+  },
+  {
+    q: "Do you supply sub stockists and super stockists?",
+    a: "Yes. We also supply sub stockists and super stockists, along with chemists, clinics and hospitals — with GST billing and trade support across Palwal, Delhi NCR and nearby markets.",
   },
   {
     q: "How do I check if a medicine is in stock?",

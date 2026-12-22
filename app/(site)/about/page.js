@@ -1,8 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { IconArrow, IconPhone } from "@/components/Icons";
-import { products } from "@/data/products";
+import { getProductCatalog } from "@/lib/public-products";
 import { siteConfig } from "@/data/site";
+
+export const revalidate = 60;
 
 export const metadata = {
   title: "About Namami Medical Agency | Pharma Distributor Palwal",
@@ -14,7 +16,8 @@ export const metadata = {
   },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { products } = await getProductCatalog();
   const cover = products.find((p) => p.featured) || products[0];
 
   return (

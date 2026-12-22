@@ -3,18 +3,29 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
 import { IconList, IconPhone, IconWhatsApp } from "@/components/Icons";
-import { products, getProductById } from "@/data/products";
+import { products as staticProducts } from "@/data/products";
+import {
+  absoluteProductImage,
+  getProductByIdWithFallback,
+  getRelatedProducts,
+} from "@/lib/public-products";
 import { siteConfig } from "@/data/site";
 
+export const revalidate = 60;
+export const dynamicParams = true;
+
 export function generateStaticParams() {
-  return products.map((p) => ({ id: p.id }));
+  return staticProducts.map((p) => ({ id: p.id }));
 }
 
-export function generateMetadata({ params }) {
-  const product = getProductById(params.id);
-  if (!product) return { title: "Product" };
+export async function generateMetadata({ params }) {
+  const { id } = params;
+  const result = await getProductByIdWithFallback(id);
+  if (!result?.product) return { title: "Product" };
+  const product = result.product;
   const title = `${product.name} | ${product.category} — Wholesale Palwal`;
   const description = `Buy ${product.name} (${product.composition}) via Namami Medical Agency, Palwal. ${product.category} supply for chemists & clinics. WhatsApp ${siteConfig.phone}.`;
+  const ogImage = absoluteProductImage(product, siteConfig.url);
   return {
     title,
     description,
@@ -29,29 +40,31 @@ export function generateMetadata({ params }) {
     openGraph: {
       title: `${product.name} | Namami Medical Agency`,
       description,
-      images: [product.image],
+      images: ogImage ? [ogImage] : undefined,
     },
   };
 }
 
-export default function ProductDetailPage({ params }) {
-  const product = getProductById(params.id);
-  if (!product) notFound();
+export default async function ProductDetailPage({ params }) {
+  const { id } = params;
+  const result = await getProductByIdWithFallback(id);
+  if (!result?.product) notFound();
+
+  const product = result.product;
+  const related = await getRelatedProducts(product, 4);
 
   const wa = `https://wa.me/${siteConfig.phoneRaw}?text=${encodeURIComponent(
-    `Hello Namami Medical Agency, I want to enquire about ${product.name}.`
+    `Hello Namami Medical Agency, I want to enquire about ${product.name}.`,
   )}`;
 
-  const related = products
-    .filter((p) => p.category === product.category && p.id !== product.id)
-    .slice(0, 4);
+  const imageAbs = absoluteProductImage(product, siteConfig.url);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: [`${siteConfig.url}${product.image}`],
+    image: imageAbs ? [imageAbs] : undefined,
     brand: { "@type": "Brand", name: "Distributed by Namami Medical Agency" },
     category: product.category,
     offers: {
@@ -120,7 +133,10 @@ export default function ProductDetailPage({ params }) {
                     ["Distributor", `${siteConfig.name}, ${siteConfig.address.short}`],
                     ["GSTIN", siteConfig.gstin],
                   ].map(([label, value]) => (
-                    <li key={label} className="border-b border-line py-3 text-[0.95rem] text-muted last:border-0">
+                    <li
+                      key={label}
+                      className="border-b border-line py-3 text-[0.95rem] text-muted last:border-0"
+                    >
                       <strong className="mb-1 block text-xs uppercase tracking-wider text-navy">
                         {label}
                       </strong>

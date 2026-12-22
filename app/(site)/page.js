@@ -9,12 +9,10 @@ import {
   IconPhone,
   IconWhatsApp,
 } from "@/components/Icons";
-import {
-  getFeaturedProducts,
-  products,
-  galleryGroups,
-} from "@/data/products";
+import { getProductCatalog } from "@/lib/public-products";
 import { faqs, homeCategories, siteConfig } from "@/data/site";
+
+export const revalidate = 60;
 
 export const metadata = {
   title:
@@ -42,8 +40,9 @@ function SectionHead({ eyebrow, title, text, action }) {
   );
 }
 
-export default function HomePage() {
-  const featured = getFeaturedProducts(12);
+export default async function HomePage() {
+  const { products, galleryGroups } = await getProductCatalog();
+  const featured = products.filter((p) => p.featured).slice(0, 12);
   const heroSlides = featured.slice(0, 4);
   const newArrivals = products.filter((p) => p.badge === "New").slice(0, 6);
   const schemes =

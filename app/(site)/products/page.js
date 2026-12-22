@@ -1,22 +1,27 @@
 import { Suspense } from "react";
 import ProductGallery from "@/components/ProductGallery";
-import { products, getCategories } from "@/data/products";
+import { getProductCatalog } from "@/lib/public-products";
 import { siteConfig } from "@/data/site";
 
-export const metadata = {
-  title: "Products & Medicine Photos",
-  description: `Browse ${products.length}+ product photos from Namami Medical Agency Palwal — antibiotics, derma, pediatric, ORS, devices and trade schemes. Enquire on WhatsApp for rates.`,
-  alternates: { canonical: "/products" },
-  keywords: [
-    "Namami Medical Agency products",
-    "medicine photos Palwal",
-    "pharma stock Palwal",
-    "Alkem products Palwal",
-  ],
-};
+export const revalidate = 60;
 
-export default function ProductsPage() {
-  const categories = getCategories();
+export async function generateMetadata() {
+  const { products } = await getProductCatalog();
+  return {
+    title: "Products & Medicine Photos",
+    description: `Browse ${products.length}+ product photos from Namami Medical Agency Palwal — antibiotics, derma, pediatric, ORS, devices and trade schemes. Enquire on WhatsApp for rates.`,
+    alternates: { canonical: "/products" },
+    keywords: [
+      "Namami Medical Agency products",
+      "medicine photos Palwal",
+      "pharma stock Palwal",
+      "Alkem products Palwal",
+    ],
+  };
+}
+
+export default async function ProductsPage() {
+  const { products, categories } = await getProductCatalog();
 
   return (
     <>

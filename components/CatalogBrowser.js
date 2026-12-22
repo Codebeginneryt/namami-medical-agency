@@ -23,15 +23,36 @@ export default function CatalogBrowser() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
+      const apiBase = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(
+        /\/$/,
+        "",
+      );
       try {
-        const res = await fetch("/api/catalog");
+        // Prefer backend item_list API (same { meta, companies, items } shape)
+        let res = await fetch(`${apiBase}/api/catalog`, {
+          headers: { Accept: "application/json" },
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!res.ok) {
+          // Fallback: Next.js static route (data/item-catalog.json)
+          res = await fetch("/api/catalog");
+        }
         const data = await res.json();
         if (cancelled) return;
         setItems(data.items || []);
         setCompanies(data.companies || []);
         setMeta(data.meta || null);
       } catch {
-        if (!cancelled) setItems([]);
+        try {
+          const res = await fetch("/api/catalog");
+          const data = await res.json();
+          if (cancelled) return;
+          setItems(data.items || []);
+          setCompanies(data.companies || []);
+          setMeta(data.meta || null);
+        } catch {
+          if (!cancelled) setItems([]);
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }

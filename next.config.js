@@ -8,6 +8,9 @@ const nextConfig = {
     imageSizes: [96, 128, 160, 230, 320, 384],
     minimumCacheTTL: 60 * 60 * 24 * 365,
     dangerouslyAllowSVG: true,
+    remotePatterns: [
+      { protocol: "https", hostname: "res.cloudinary.com" },
+    ],
   },
   compress: true,
   poweredByHeader: false,

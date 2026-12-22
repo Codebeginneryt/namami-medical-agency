@@ -118,29 +118,35 @@ export default function Hero({ slides }) {
             aria-hidden="true"
           />
           <div className="relative z-[1] aspect-[5/4.1] overflow-hidden rounded-[22px] border border-[#e2eef8] bg-white shadow-hero">
-            <Image
-              src={HERO_IMAGE}
-              alt="Namami Medical Agency — quality pharmaceutical wholesale stock"
-              fill
-              sizes="(max-width: 960px) 92vw, 520px"
-              priority
-              placeholder="blur"
-              blurDataURL={HERO_BLUR}
-              className="object-cover"
-            />
-            {/* <div className="absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-2.5 rounded-xl border border-line/95 bg-white/96 px-3.5 py-2.5 shadow-[0_10px_24px_rgba(16,56,96,0.1)] backdrop-blur-sm">
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-[#e8f7ee] text-[#1f9d57]">
-                <IconCheck size={14} />
-              </span>
-              <div>
-                <strong className="block text-[0.s9rem] leading-tight text-navy">
-                  {current.name}
-                </strong>
-                <span className="text-xs text-muted">
-                  {current.category} · In stock
+            <Link
+              href={`/products/${current.id}`}
+              className="absolute inset-0 block"
+              aria-label={`View ${current.name} details`}
+            >
+              <Image
+                src={current.image || current.thumb || HERO_IMAGE}
+                alt={`${current.name} — ${current.category || "Namami Medical Agency"}`}
+                fill
+                sizes="(max-width: 960px) 92vw, 520px"
+                priority
+                placeholder={current.blurDataURL ? "blur" : "empty"}
+                blurDataURL={current.blurDataURL || HERO_BLUR}
+                className="object-cover transition duration-500 hover:scale-[1.02]"
+              />
+              <div className="absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-2.5 rounded-xl border border-line/95 bg-white/96 px-3.5 py-2.5 shadow-[0_10px_24px_rgba(16,56,96,0.1)] backdrop-blur-sm">
+                <span className="grid h-7 w-7 place-items-center rounded-full bg-[#e8f7ee] text-[#1f9d57]">
+                  <IconCheck size={14} />
                 </span>
+                <div>
+                  <strong className="block text-[0.9rem] leading-tight text-navy">
+                    {current.name}
+                  </strong>
+                  <span className="text-xs text-muted">
+                    {current.category} · View details
+                  </span>
+                </div>
               </div>
-            </div> */}
+            </Link>
           </div>
 
           <div className="relative z-[1] mt-3.5 flex items-center gap-2">
@@ -168,7 +174,7 @@ export default function Hero({ slides }) {
                   aria-label={slide.name}
                 >
                   <Image
-                    src={slide.thumb}
+                    src={slide.thumb || slide.image}
                     alt=""
                     width={120}
                     height={100}

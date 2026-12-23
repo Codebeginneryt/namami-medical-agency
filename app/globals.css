@@ -76,4 +76,65 @@
   .chip-active {
     @apply border-navy bg-navy text-white;
   }
+
+  /* Admin portal */
+  .admin-panel {
+    @apply rounded-2xl border border-[#d8e3ee] bg-white p-5 shadow-[0_10px_30px_rgba(10,39,68,0.04)] sm:p-6;
+  }
+
+  .admin-field {
+    @apply w-full rounded-xl border border-[#d8e3ee] bg-[#fbfcfe] px-3.5 py-2.5 text-[0.95rem] text-ink outline-none transition placeholder:text-[#93a4b5] focus:border-accent focus:bg-white focus:shadow-[0_0_0_4px_rgba(30,136,229,0.12)];
+  }
+
+  .admin-label {
+    @apply mb-1.5 block text-[11px] font-bold uppercase tracking-[0.1em] text-muted;
+  }
+
+  .admin-table-wrap {
+    @apply overflow-hidden rounded-2xl border border-[#d8e3ee] bg-white shadow-[0_10px_30px_rgba(10,39,68,0.04)];
+  }
+
+  .admin-table {
+    @apply min-w-full text-left text-sm;
+  }
+
+  .admin-table thead {
+    @apply border-b border-[#d8e3ee] bg-[#f3f7fb] text-[11px] uppercase tracking-[0.08em] text-muted;
+  }
+
+  .admin-table th {
+    @apply px-4 py-3.5 font-bold;
+  }
+
+  .admin-table td {
+    @apply border-b border-[#e8eef5] px-4 py-3.5 align-middle;
+  }
+
+  .admin-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .admin-table tbody tr {
+    @apply transition hover:bg-[#f8fbfe];
+  }
+
+  .admin-badge {
+    @apply inline-flex items-center rounded-lg px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide;
+  }
+
+  .admin-badge-ok {
+    @apply bg-emerald-50 text-emerald-800;
+  }
+
+  .admin-badge-warn {
+    @apply bg-amber-50 text-amber-800;
+  }
+
+  .admin-badge-muted {
+    @apply bg-[#eef2f6] text-muted;
+  }
+
+  .admin-filters {
+    @apply admin-panel mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4;
+  }
 }

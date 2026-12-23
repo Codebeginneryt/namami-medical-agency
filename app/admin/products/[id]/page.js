@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Alert from "@/components/admin/Alert";
 import ProductForm from "@/components/admin/ProductForm";
+import Loader from "@/components/Loader";
 import { adminApi, ApiError } from "@/lib/api";
 
 export default function EditProductPage() {
@@ -110,12 +111,13 @@ export default function EditProductPage() {
     }
   }
 
-  if (loading) return <p className="text-muted">Loading product…</p>;
+  if (loading) return <Loader variant="panel" label="Loading product…" />;
   if (!product) return <Alert>{error || "Product not found"}</Alert>;
 
   return (
     <div>
       <AdminPageHeader
+        eyebrow="Product"
         title={product.name}
         description={`${product.sku} · stock ${product.stockQuantity}`}
         actions={
@@ -144,10 +146,10 @@ export default function EditProductPage() {
       ) : null}
 
       <div className="mb-6 grid gap-4 lg:grid-cols-3">
-        <form onSubmit={onStock} className="panel space-y-3">
+        <form onSubmit={onStock} className="admin-panel space-y-3">
           <h2 className="font-display text-lg font-bold text-navy">Adjust stock</h2>
           <select
-            className="w-full rounded-xl border border-line px-3 py-2.5"
+            className="admin-field"
             value={stockType}
             onChange={(e) => setStockType(e.target.value)}
           >
@@ -159,12 +161,12 @@ export default function EditProductPage() {
             type="number"
             min="0"
             required
-            className="w-full rounded-xl border border-line px-3 py-2.5"
+            className="admin-field"
             value={stockQty}
             onChange={(e) => setStockQty(e.target.value)}
           />
           <input
-            className="w-full rounded-xl border border-line px-3 py-2.5"
+            className="admin-field"
             placeholder="Reason (optional)"
             value={stockReason}
             onChange={(e) => setStockReason(e.target.value)}
@@ -174,14 +176,14 @@ export default function EditProductPage() {
           </button>
         </form>
 
-        <form onSubmit={onPrice} className="panel space-y-3">
+        <form onSubmit={onPrice} className="admin-panel space-y-3">
           <h2 className="font-display text-lg font-bold text-navy">Update price</h2>
           <input
             type="number"
             min="0"
             step="0.01"
             required
-            className="w-full rounded-xl border border-line px-3 py-2.5"
+            className="admin-field"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
             placeholder="Selling price"
@@ -190,7 +192,7 @@ export default function EditProductPage() {
             type="number"
             min="0"
             step="0.01"
-            className="w-full rounded-xl border border-line px-3 py-2.5"
+            className="admin-field"
             value={mrp}
             onChange={(e) => setMrp(e.target.value)}
             placeholder="MRP"
@@ -200,7 +202,7 @@ export default function EditProductPage() {
           </button>
         </form>
 
-        <div className="panel space-y-3">
+        <div className="admin-panel space-y-3">
           <h2 className="font-display text-lg font-bold text-navy">Status</h2>
           <p className="text-sm text-muted">
             Active: <strong className="text-navy">{product.isActive ? "Yes" : "No"}</strong>

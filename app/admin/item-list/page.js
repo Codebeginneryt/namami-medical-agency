@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Alert from "@/components/admin/Alert";
+import Loader from "@/components/Loader";
 import { adminApi, ApiError } from "@/lib/api";
 
 const empty = {
@@ -126,12 +127,10 @@ export default function AdminItemListPage() {
     }
   }
 
-  const fieldClass =
-    "w-full rounded-xl border border-line px-3.5 py-2.5 outline-none focus:border-accent";
-
   return (
     <div>
       <AdminPageHeader
+        eyebrow="Catalogue"
         title="Item list"
         description="Wholesale price list for the public Item List page (name, pack, company, MRP)."
       />
@@ -147,57 +146,79 @@ export default function AdminItemListPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
-        <form onSubmit={onSubmit} className="panel h-fit space-y-3">
+      <div className="grid gap-5 xl:grid-cols-[340px_minmax(0,1fr)]">
+        <form onSubmit={onSubmit} className="admin-panel h-fit space-y-3.5">
           <h2 className="font-display text-lg font-bold text-navy">
             {editingId ? "Edit item" : "Add item"}
           </h2>
-          <input
-            className={fieldClass}
-            placeholder="List # (optional — auto if empty)"
-            value={form.listId}
-            onChange={(e) => setField("listId", e.target.value)}
-            inputMode="numeric"
-          />
-          <input
-            required
-            className={fieldClass}
-            placeholder="Item name *"
-            value={form.name}
-            onChange={(e) => setField("name", e.target.value)}
-          />
-          <input
-            required
-            className={fieldClass}
-            placeholder="Company *"
-            value={form.company}
-            onChange={(e) => setField("company", e.target.value)}
-          />
-          <input
-            className={fieldClass}
-            placeholder="Pack (e.g. 1*10 TAB)"
-            value={form.pack}
-            onChange={(e) => setField("pack", e.target.value)}
-          />
-          <input
-            required
-            className={fieldClass}
-            placeholder="MRP (₹) *"
-            value={form.mrp}
-            onChange={(e) => setField("mrp", e.target.value)}
-            inputMode="decimal"
-          />
-          <label className="flex items-center gap-2 text-sm font-semibold text-navy">
+          <label>
+            <span className="admin-label">List #</span>
+            <input
+              className="admin-field"
+              placeholder="Optional — auto if empty"
+              value={form.listId}
+              onChange={(e) => setField("listId", e.target.value)}
+              inputMode="numeric"
+            />
+          </label>
+          <label>
+            <span className="admin-label">Item name *</span>
+            <input
+              required
+              className="admin-field"
+              placeholder="Medicine / SKU name"
+              value={form.name}
+              onChange={(e) => setField("name", e.target.value)}
+            />
+          </label>
+          <label>
+            <span className="admin-label">Company *</span>
+            <input
+              required
+              className="admin-field"
+              placeholder="Manufacturer"
+              value={form.company}
+              onChange={(e) => setField("company", e.target.value)}
+            />
+          </label>
+          <label>
+            <span className="admin-label">Pack</span>
+            <input
+              className="admin-field"
+              placeholder="e.g. 1*10 TAB"
+              value={form.pack}
+              onChange={(e) => setField("pack", e.target.value)}
+            />
+          </label>
+          <label>
+            <span className="admin-label">MRP (₹) *</span>
+            <input
+              required
+              className="admin-field"
+              placeholder="0.00"
+              value={form.mrp}
+              onChange={(e) => setField("mrp", e.target.value)}
+              inputMode="decimal"
+            />
+          </label>
+          <label className="flex items-center gap-2.5 rounded-xl border border-line bg-[#f8fbfe] px-3.5 py-3 text-sm font-semibold text-navy">
             <input
               type="checkbox"
               checked={form.isActive}
               onChange={(e) => setField("isActive", e.target.checked)}
+              className="h-4 w-4 accent-navy"
             />
             Active (visible on public Item List)
           </label>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 pt-1">
             <button type="submit" className="btn btn-primary btn-sm" disabled={saving}>
-              {saving ? "Saving…" : editingId ? "Save changes" : "Create item"}
+              {saving ? (
+                <Loader variant="button" label="Saving…" />
+              ) : editingId ? (
+                "Save changes"
+              ) : (
+                "Create item"
+              )}
             </button>
             {editingId ? (
               <button type="button" className="btn btn-outline btn-sm" onClick={resetForm}>
@@ -207,10 +228,10 @@ export default function AdminItemListPage() {
           </div>
         </form>
 
-        <div>
-          <div className="panel mb-4 grid gap-3 md:grid-cols-3">
+        <div className="min-w-0">
+          <div className="admin-panel mb-4 grid gap-3 sm:grid-cols-3">
             <input
-              className="rounded-xl border border-line px-3.5 py-2.5 outline-none focus:border-accent md:col-span-1"
+              className="admin-field"
               placeholder="Search name, company, pack…"
               value={q}
               onChange={(e) => {
@@ -219,7 +240,7 @@ export default function AdminItemListPage() {
               }}
             />
             <input
-              className="rounded-xl border border-line px-3.5 py-2.5 outline-none focus:border-accent"
+              className="admin-field"
               placeholder="Filter company"
               value={company}
               onChange={(e) => {
@@ -228,7 +249,7 @@ export default function AdminItemListPage() {
               }}
             />
             <select
-              className="rounded-xl border border-line px-3.5 py-2.5 outline-none focus:border-accent"
+              className="admin-field"
               value={status}
               onChange={(e) => {
                 setPage(1);
@@ -241,60 +262,58 @@ export default function AdminItemListPage() {
             </select>
           </div>
 
-          <div className="panel overflow-x-auto p-0">
-            {loading ? <p className="p-4 text-muted">Loading item list…</p> : null}
-            <table className="min-w-full text-left text-sm">
-              <thead className="border-b border-line bg-soft text-xs uppercase tracking-wider text-muted">
+          <div className="admin-table-wrap overflow-x-auto">
+            {loading ? <Loader label="Loading item list…" /> : null}
+            <table className="admin-table">
+              <thead>
                 <tr>
-                  <th className="px-4 py-3 font-bold">#</th>
-                  <th className="px-4 py-3 font-bold">Item</th>
-                  <th className="px-4 py-3 font-bold">Pack</th>
-                  <th className="px-4 py-3 font-bold">Company</th>
-                  <th className="px-4 py-3 font-bold">MRP</th>
-                  <th className="px-4 py-3 font-bold">Status</th>
-                  <th className="px-4 py-3 font-bold" />
+                  <th>#</th>
+                  <th>Item</th>
+                  <th>Pack</th>
+                  <th>Company</th>
+                  <th>MRP</th>
+                  <th>Status</th>
+                  <th />
                 </tr>
               </thead>
               <tbody>
                 {items.map((it) => (
-                  <tr key={it.id} className="border-b border-line last:border-0">
-                    <td className="whitespace-nowrap px-4 py-3 text-muted">
+                  <tr key={it.id}>
+                    <td className="whitespace-nowrap text-muted">
                       {it.listId ?? it.id}
                     </td>
-                    <td className="min-w-[160px] px-4 py-3 font-semibold text-navy">
+                    <td className="min-w-[160px] font-semibold text-navy">
                       {it.name || it.n}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-muted">
+                    <td className="whitespace-nowrap text-muted">
                       {it.pack || it.p || "—"}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-muted">
+                    <td className="whitespace-nowrap text-muted">
                       {it.company || it.c}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 font-semibold text-navy">
+                    <td className="whitespace-nowrap font-semibold text-navy">
                       ₹{Number(it.mrp ?? it.m ?? 0).toFixed(2)}
                     </td>
-                    <td className="px-4 py-3">
+                    <td>
                       <span
-                        className={`rounded-md px-2 py-1 text-xs font-bold ${
-                          it.isActive
-                            ? "bg-accent-soft text-navy"
-                            : "bg-[#fff4e5] text-[#8a5a00]"
+                        className={`admin-badge ${
+                          it.isActive ? "admin-badge-ok" : "admin-badge-warn"
                         }`}
                       >
                         {it.isActive ? "Active" : "Inactive"}
                       </span>
                     </td>
-                    <td className="space-x-3 whitespace-nowrap px-4 py-3 text-right">
+                    <td className="space-x-3 whitespace-nowrap text-right">
                       <button
                         type="button"
-                        className="text-sm font-semibold text-accent"
+                        className="text-sm font-semibold text-accent hover:underline"
                         onClick={() => startEdit(it)}
                       >
                         Edit
                       </button>
                       <button
                         type="button"
-                        className="text-sm font-semibold text-red-700"
+                        className="text-sm font-semibold text-rose-700 hover:underline"
                         onClick={() => onDelete(it.id, it.name || it.n)}
                       >
                         Delete
@@ -304,7 +323,7 @@ export default function AdminItemListPage() {
                 ))}
                 {!loading && !items.length ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-8 text-center text-muted">
+                    <td colSpan={7} className="!py-10 text-center text-muted">
                       No items match your filters.
                     </td>
                   </tr>

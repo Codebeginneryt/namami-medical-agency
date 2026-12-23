@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { IconMail } from "@/components/Icons";
+import { Loader } from "@/components/Loader";
 import { siteConfig } from "@/data/site";
 
 export default function ContactForm() {
@@ -125,7 +126,7 @@ export default function ContactForm() {
 
       <button type="submit" className="btn btn-primary" disabled={status === "loading"}>
         {status === "loading" ? (
-          "Sending…"
+          <Loader variant="button" label="Sending…" />
         ) : (
           <>
             <IconMail size={15} />

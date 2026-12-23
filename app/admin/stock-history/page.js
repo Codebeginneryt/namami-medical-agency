@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Alert from "@/components/admin/Alert";
+import Loader from "@/components/Loader";
 import { adminApi, ApiError } from "@/lib/api";
 
 export default function StockHistoryPage() {
@@ -39,44 +40,51 @@ export default function StockHistoryPage() {
   return (
     <div>
       <AdminPageHeader
+        eyebrow="Audit"
         title="Stock history"
         description="Audit trail of inventory adjustments."
       />
-      {error ? <Alert>{error}</Alert> : null}
-      {loading ? <p className="text-muted">Loading…</p> : null}
+      {error ? (
+        <div className="mb-4">
+          <Alert>{error}</Alert>
+        </div>
+      ) : null}
+      {loading ? <Loader variant="panel" label="Loading stock history…" /> : null}
 
-      <div className="panel overflow-x-auto p-0">
-        <table className="min-w-full text-left text-sm">
-          <thead className="border-b border-line bg-soft text-xs uppercase tracking-wider text-muted">
+      <div className="admin-table-wrap overflow-x-auto">
+        <table className="admin-table">
+          <thead>
             <tr>
-              <th className="px-4 py-3 font-bold">When</th>
-              <th className="px-4 py-3 font-bold">Product</th>
-              <th className="px-4 py-3 font-bold">Type</th>
-              <th className="px-4 py-3 font-bold">Result</th>
-              <th className="px-4 py-3 font-bold">By</th>
-              <th className="px-4 py-3 font-bold">Reason</th>
+              <th>When</th>
+              <th>Product</th>
+              <th>Type</th>
+              <th>Result</th>
+              <th>By</th>
+              <th>Reason</th>
             </tr>
           </thead>
           <tbody>
             {items.map((row) => (
-              <tr key={row.id} className="border-b border-line last:border-0">
-                <td className="px-4 py-3 text-muted">
+              <tr key={row.id}>
+                <td className="text-muted">
                   {new Date(row.createdAt).toLocaleString()}
                 </td>
-                <td className="px-4 py-3 font-semibold text-navy">
+                <td className="font-semibold text-navy">
                   {row.product?.name || row.productId}
                 </td>
-                <td className="px-4 py-3">{row.adjustmentType}</td>
-                <td className="px-4 py-3">
+                <td>
+                  <span className="admin-badge admin-badge-muted">{row.adjustmentType}</span>
+                </td>
+                <td className="font-semibold text-navy">
                   {row.previousQuantity} → {row.updatedQuantity}
                 </td>
-                <td className="px-4 py-3 text-muted">{row.updatedBy?.name || "—"}</td>
-                <td className="px-4 py-3 text-muted">{row.reason || "—"}</td>
+                <td className="text-muted">{row.updatedBy?.name || "—"}</td>
+                <td className="text-muted">{row.reason || "—"}</td>
               </tr>
             ))}
             {!loading && !items.length ? (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-muted">
+                <td colSpan={6} className="!py-10 text-center text-muted">
                   No stock history yet.
                 </td>
               </tr>

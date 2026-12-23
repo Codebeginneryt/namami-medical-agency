@@ -53,11 +53,25 @@ module.exports = {
           from: { opacity: "0", transform: "translateY(-6px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        loaderSpin: {
+          to: { transform: "rotate(360deg)" },
+        },
+        loaderPulse: {
+          "0%, 100%": { transform: "scale(0.85)", opacity: "0.45" },
+          "50%": { transform: "scale(1.15)", opacity: "1" },
+        },
+        loaderBar: {
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(200%)" },
+        },
       },
       animation: {
         "fade-up": "fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards",
         marquee: "marquee 35s linear infinite",
         "drop-in": "dropIn 0.28s cubic-bezier(0.22, 1, 0.36, 1)",
+        "loader-spin": "loaderSpin 0.75s linear infinite",
+        "loader-pulse": "loaderPulse 1.4s ease-in-out infinite",
+        "loader-bar": "loaderBar 1.1s ease-in-out infinite",
       },
     },
   },

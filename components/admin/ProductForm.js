@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Alert from "@/components/admin/Alert";
+import { Loader } from "@/components/Loader";
 import { adminApi, ApiError } from "@/lib/api";
 
 const empty = {
@@ -122,11 +123,10 @@ export default function ProductForm({ initial, onSubmit, submitLabel = "Save pro
     }
   }
 
-  const fieldClass =
-    "w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-ink outline-none transition focus:border-accent focus:shadow-[0_0_0_4px_#e3f1fc]";
+  const fieldClass = "admin-field";
 
   return (
-    <form onSubmit={handleSubmit} className="panel space-y-5">
+    <form onSubmit={handleSubmit} className="admin-panel space-y-5">
       {error ? <Alert>{error}</Alert> : null}
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -329,8 +329,12 @@ export default function ProductForm({ initial, onSubmit, submitLabel = "Save pro
             placeholder="https://…"
           />
         </label>
-        <label className="btn btn-outline cursor-pointer">
-          {uploading ? "Uploading…" : "Upload image"}
+        <label className={`btn btn-outline cursor-pointer ${uploading ? "pointer-events-none opacity-70" : ""}`}>
+          {uploading ? (
+            <Loader variant="button" label="Uploading…" />
+          ) : (
+            "Upload image"
+          )}
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp"
@@ -370,7 +374,7 @@ export default function ProductForm({ initial, onSubmit, submitLabel = "Save pro
       </div>
 
       <button type="submit" className="btn btn-primary" disabled={busy || uploading}>
-        {busy ? "Saving…" : submitLabel}
+        {busy ? <Loader variant="button" label="Saving…" /> : submitLabel}
       </button>
     </form>
   );

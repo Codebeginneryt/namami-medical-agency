@@ -1,14 +1,25 @@
 export default function Alert({ tone = "error", children }) {
   const styles =
     tone === "success"
-      ? "border-mint/30 bg-[#e8f6f2] text-[#145a50]"
+      ? "border-emerald-200 bg-emerald-50 text-emerald-900"
       : tone === "info"
-        ? "border-accent/30 bg-accent-soft text-navy"
-        : "border-red-200 bg-red-50 text-red-800";
+        ? "border-sky-200 bg-sky-50 text-navy"
+        : "border-rose-200 bg-rose-50 text-rose-900";
+
+  const dot =
+    tone === "success"
+      ? "bg-emerald-500"
+      : tone === "info"
+        ? "bg-sky-500"
+        : "bg-rose-500";
 
   return (
-    <div className={`rounded-[10px] border px-3.5 py-2.5 text-sm font-medium ${styles}`}>
-      {children}
+    <div
+      className={`flex items-start gap-3 rounded-2xl border px-4 py-3.5 text-sm font-medium leading-relaxed shadow-sm ${styles}`}
+      role="alert"
+    >
+      <span className={`mt-1.5 h-2 w-2 flex-shrink-0 rounded-full ${dot}`} />
+      <div className="min-w-0 flex-1">{children}</div>
     </div>
   );
 }

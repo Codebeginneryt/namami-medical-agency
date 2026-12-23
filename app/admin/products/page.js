@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Alert from "@/components/admin/Alert";
+import Loader from "@/components/Loader";
 import { adminApi, ApiError } from "@/lib/api";
 
 export default function AdminProductsPage() {
@@ -57,6 +58,7 @@ export default function AdminProductsPage() {
   return (
     <div>
       <AdminPageHeader
+        eyebrow="Inventory"
         title="Products"
         description="Search, filter, and manage inventory items."
         actions={
@@ -66,9 +68,9 @@ export default function AdminProductsPage() {
         }
       />
 
-      <div className="panel mb-5 grid gap-3 md:grid-cols-4">
+      <div className="admin-filters !grid-cols-1 sm:!grid-cols-2 xl:!grid-cols-4">
         <input
-          className="rounded-xl border border-line px-3.5 py-2.5 outline-none focus:border-accent md:col-span-2"
+          className="admin-field sm:col-span-2"
           placeholder="Search name, SKU, manufacturer…"
           value={q}
           onChange={(e) => {
@@ -77,7 +79,7 @@ export default function AdminProductsPage() {
           }}
         />
         <select
-          className="rounded-xl border border-line px-3.5 py-2.5 outline-none focus:border-accent"
+          className="admin-field"
           value={status}
           onChange={(e) => {
             setPage(1);
@@ -90,7 +92,7 @@ export default function AdminProductsPage() {
           <option value="deleted">Deleted</option>
         </select>
         <select
-          className="rounded-xl border border-line px-3.5 py-2.5 outline-none focus:border-accent"
+          className="admin-field"
           value={stock}
           onChange={(e) => {
             setPage(1);
@@ -103,7 +105,7 @@ export default function AdminProductsPage() {
           <option value="out_of_stock">Out of stock</option>
         </select>
         <select
-          className="rounded-xl border border-line px-3.5 py-2.5 outline-none focus:border-accent md:col-span-2"
+          className="admin-field sm:col-span-2 xl:col-span-4"
           value={categoryId}
           onChange={(e) => {
             setPage(1);
@@ -119,45 +121,49 @@ export default function AdminProductsPage() {
         </select>
       </div>
 
-      {error ? <Alert>{error}</Alert> : null}
-      {loading ? <p className="text-muted">Loading products…</p> : null}
+      {error ? (
+        <div className="mb-4">
+          <Alert>{error}</Alert>
+        </div>
+      ) : null}
+      {loading ? <Loader variant="panel" label="Loading products…" /> : null}
 
-      <div className="panel overflow-x-auto p-0">
-        <table className="min-w-full text-left text-sm">
-          <thead className="border-b border-line bg-soft text-xs uppercase tracking-wider text-muted">
+      <div className="admin-table-wrap overflow-x-auto">
+        <table className="admin-table">
+          <thead>
             <tr>
-              <th className="px-4 py-3 font-bold">Product</th>
-              <th className="px-4 py-3 font-bold">SKU</th>
-              <th className="px-4 py-3 font-bold">Stock</th>
-              <th className="px-4 py-3 font-bold">Price</th>
-              <th className="px-4 py-3 font-bold">Status</th>
-              <th className="px-4 py-3 font-bold" />
+              <th>Product</th>
+              <th>SKU</th>
+              <th>Stock</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th />
             </tr>
           </thead>
           <tbody>
             {items.map((p) => (
-              <tr key={p.id} className="border-b border-line last:border-0">
-                <td className="px-4 py-3">
+              <tr key={p.id}>
+                <td>
                   <div className="font-semibold text-navy">{p.name}</div>
                   <div className="text-xs text-muted">{p.category?.name || "—"}</div>
                 </td>
-                <td className="px-4 py-3 text-muted">{p.sku}</td>
-                <td className="px-4 py-3 font-semibold text-navy">{p.stockQuantity}</td>
-                <td className="px-4 py-3 font-semibold text-navy">₹{p.sellingPrice}</td>
-                <td className="px-4 py-3">
+                <td className="text-muted">{p.sku}</td>
+                <td className="font-semibold text-navy">{p.stockQuantity}</td>
+                <td className="font-semibold text-navy">₹{p.sellingPrice}</td>
+                <td>
                   <span
-                    className={`rounded-md px-2 py-1 text-xs font-bold ${
+                    className={`admin-badge ${
                       p.deletedAt
-                        ? "bg-soft text-muted"
+                        ? "admin-badge-muted"
                         : p.isActive
-                          ? "bg-accent-soft text-navy"
-                          : "bg-[#fff4e5] text-[#8a5a00]"
+                          ? "admin-badge-ok"
+                          : "admin-badge-warn"
                     }`}
                   >
                     {p.deletedAt ? "Deleted" : p.isActive ? "Active" : "Inactive"}
                   </span>
                 </td>
-                <td className="px-4 py-3 text-right">
+                <td className="text-right">
                   <Link
                     href={`/admin/products/${p.id}`}
                     className="text-sm font-semibold text-accent hover:underline"
@@ -169,7 +175,7 @@ export default function AdminProductsPage() {
             ))}
             {!loading && !items.length ? (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-muted">
+                <td colSpan={6} className="!py-10 text-center text-muted">
                   No products found.
                 </td>
               </tr>

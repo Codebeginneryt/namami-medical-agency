@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Loader from "@/components/Loader";
 import ProductGallery from "@/components/ProductGallery";
 import { getProductCatalog } from "@/lib/public-products";
 import { siteConfig } from "@/data/site";
@@ -41,7 +42,9 @@ export default async function ProductsPage() {
 
       <section className="section-pad">
         <div className="container-site">
-          <Suspense fallback={<p>Loading products…</p>}>
+          <Suspense
+            fallback={<Loader variant="panel" label="Loading products…" />}
+          >
             <ProductGallery products={products} categories={categories} />
           </Suspense>
         </div>

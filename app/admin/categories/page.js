@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Alert from "@/components/admin/Alert";
+import Loader from "@/components/Loader";
 import { adminApi, ApiError } from "@/lib/api";
 
 const empty = { name: "", slug: "", description: "", isActive: true };
@@ -86,12 +87,10 @@ export default function AdminCategoriesPage() {
     }
   }
 
-  const fieldClass =
-    "w-full rounded-xl border border-line px-3.5 py-2.5 outline-none focus:border-accent";
-
   return (
     <div>
       <AdminPageHeader
+        eyebrow="Catalogue"
         title="Categories"
         description="Organize products into catalogue groups."
       />
@@ -107,40 +106,50 @@ export default function AdminCategoriesPage() {
         </div>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
-        <form onSubmit={onSubmit} className="panel space-y-3 h-fit">
+      <div className="grid gap-5 xl:grid-cols-[340px_minmax(0,1fr)]">
+        <form onSubmit={onSubmit} className="admin-panel h-fit space-y-3.5">
           <h2 className="font-display text-lg font-bold text-navy">
             {editingId ? "Edit category" : "Add category"}
           </h2>
-          <input
-            required
-            className={fieldClass}
-            placeholder="Name"
-            value={form.name}
-            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-          />
-          <input
-            className={fieldClass}
-            placeholder="Slug (optional)"
-            value={form.slug}
-            onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value }))}
-          />
-          <textarea
-            rows={3}
-            className={fieldClass}
-            placeholder="Description"
-            value={form.description}
-            onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-          />
-          <label className="flex items-center gap-2 text-sm font-semibold text-navy">
+          <label>
+            <span className="admin-label">Name</span>
+            <input
+              required
+              className="admin-field"
+              placeholder="Category name"
+              value={form.name}
+              onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+            />
+          </label>
+          <label>
+            <span className="admin-label">Slug</span>
+            <input
+              className="admin-field"
+              placeholder="Optional"
+              value={form.slug}
+              onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value }))}
+            />
+          </label>
+          <label>
+            <span className="admin-label">Description</span>
+            <textarea
+              rows={3}
+              className="admin-field"
+              placeholder="Short description"
+              value={form.description}
+              onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
+            />
+          </label>
+          <label className="flex items-center gap-2.5 rounded-xl border border-line bg-[#f8fbfe] px-3.5 py-3 text-sm font-semibold text-navy">
             <input
               type="checkbox"
               checked={form.isActive}
               onChange={(e) => setForm((f) => ({ ...f, isActive: e.target.checked }))}
+              className="h-4 w-4 accent-navy"
             />
             Active
           </label>
-          <div className="flex gap-2">
+          <div className="flex gap-2 pt-1">
             <button type="submit" className="btn btn-primary btn-sm">
               {editingId ? "Save" : "Create"}
             </button>
@@ -159,36 +168,42 @@ export default function AdminCategoriesPage() {
           </div>
         </form>
 
-        <div className="panel overflow-x-auto p-0">
-          {loading ? <p className="p-4 text-muted">Loading…</p> : null}
-          <table className="min-w-full text-left text-sm">
-            <thead className="border-b border-line bg-soft text-xs uppercase tracking-wider text-muted">
+        <div className="admin-table-wrap min-w-0 overflow-x-auto">
+          {loading ? <Loader label="Loading categories…" /> : null}
+          <table className="admin-table">
+            <thead>
               <tr>
-                <th className="px-4 py-3 font-bold">Name</th>
-                <th className="px-4 py-3 font-bold">Slug</th>
-                <th className="px-4 py-3 font-bold">Status</th>
-                <th className="px-4 py-3 font-bold" />
+                <th>Name</th>
+                <th>Slug</th>
+                <th>Status</th>
+                <th />
               </tr>
             </thead>
             <tbody>
               {items.map((c) => (
-                <tr key={c.id} className="border-b border-line last:border-0">
-                  <td className="px-4 py-3 font-semibold text-navy">{c.name}</td>
-                  <td className="px-4 py-3 text-muted">{c.slug}</td>
-                  <td className="px-4 py-3">
-                    {c.isActive ? "Active" : "Inactive"}
+                <tr key={c.id}>
+                  <td className="font-semibold text-navy">{c.name}</td>
+                  <td className="text-muted">{c.slug}</td>
+                  <td>
+                    <span
+                      className={`admin-badge ${
+                        c.isActive ? "admin-badge-ok" : "admin-badge-warn"
+                      }`}
+                    >
+                      {c.isActive ? "Active" : "Inactive"}
+                    </span>
                   </td>
-                  <td className="px-4 py-3 text-right space-x-3">
+                  <td className="space-x-3 text-right">
                     <button
                       type="button"
-                      className="text-sm font-semibold text-accent"
+                      className="text-sm font-semibold text-accent hover:underline"
                       onClick={() => startEdit(c)}
                     >
                       Edit
                     </button>
                     <button
                       type="button"
-                      className="text-sm font-semibold text-red-700"
+                      className="text-sm font-semibold text-rose-700 hover:underline"
                       onClick={() => onDelete(c.id)}
                     >
                       Delete
@@ -198,7 +213,7 @@ export default function AdminCategoriesPage() {
               ))}
               {!loading && !items.length ? (
                 <tr>
-                  <td colSpan={4} className="px-4 py-8 text-center text-muted">
+                  <td colSpan={4} className="!py-10 text-center text-muted">
                     No categories yet.
                   </td>
                 </tr>

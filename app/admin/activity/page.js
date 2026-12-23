@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Alert from "@/components/admin/Alert";
+import Loader from "@/components/Loader";
 import { adminApi, ApiError } from "@/lib/api";
 
 export default function ActivityPage() {
@@ -44,13 +45,14 @@ export default function ActivityPage() {
   return (
     <div>
       <AdminPageHeader
+        eyebrow="Audit"
         title="Activity"
         description="Recent admin actions across the inventory system."
       />
 
-      <div className="panel mb-4">
+      <div className="admin-panel mb-4">
         <input
-          className="w-full rounded-xl border border-line px-3.5 py-2.5 outline-none focus:border-accent"
+          className="admin-field"
           placeholder="Search activity…"
           value={q}
           onChange={(e) => {
@@ -60,36 +62,40 @@ export default function ActivityPage() {
         />
       </div>
 
-      {error ? <Alert>{error}</Alert> : null}
-      {loading ? <p className="text-muted">Loading…</p> : null}
+      {error ? (
+        <div className="mb-4">
+          <Alert>{error}</Alert>
+        </div>
+      ) : null}
+      {loading ? <Loader variant="panel" label="Loading activity…" /> : null}
 
-      <div className="panel overflow-x-auto p-0">
-        <table className="min-w-full text-left text-sm">
-          <thead className="border-b border-line bg-soft text-xs uppercase tracking-wider text-muted">
+      <div className="admin-table-wrap overflow-x-auto">
+        <table className="admin-table">
+          <thead>
             <tr>
-              <th className="px-4 py-3 font-bold">When</th>
-              <th className="px-4 py-3 font-bold">Action</th>
-              <th className="px-4 py-3 font-bold">Entity</th>
-              <th className="px-4 py-3 font-bold">Admin</th>
+              <th>When</th>
+              <th>Action</th>
+              <th>Entity</th>
+              <th>Admin</th>
             </tr>
           </thead>
           <tbody>
             {items.map((row) => (
-              <tr key={row.id} className="border-b border-line last:border-0">
-                <td className="px-4 py-3 text-muted">
+              <tr key={row.id}>
+                <td className="text-muted">
                   {new Date(row.createdAt).toLocaleString()}
                 </td>
-                <td className="px-4 py-3 font-semibold text-navy">{row.action}</td>
-                <td className="px-4 py-3 text-muted">
+                <td className="font-semibold text-navy">{row.action}</td>
+                <td className="text-muted">
                   {row.entityType}
                   {row.entityId ? ` · ${row.entityId.slice(0, 8)}…` : ""}
                 </td>
-                <td className="px-4 py-3">{row.admin?.name || "—"}</td>
+                <td>{row.admin?.name || "—"}</td>
               </tr>
             ))}
             {!loading && !items.length ? (
               <tr>
-                <td colSpan={4} className="px-4 py-8 text-center text-muted">
+                <td colSpan={4} className="!py-10 text-center text-muted">
                   No activity yet.
                 </td>
               </tr>

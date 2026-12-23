@@ -3,6 +3,7 @@
 import { useState } from "react";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import Alert from "@/components/admin/Alert";
+import { Loader } from "@/components/Loader";
 import { useAuth } from "@/lib/auth-context";
 import { ApiError, authApi } from "@/lib/api";
 
@@ -37,67 +38,73 @@ export default function AccountPage() {
     }
   }
 
-  const fieldClass =
-    "w-full rounded-xl border border-line px-3.5 py-2.5 outline-none focus:border-accent";
-
   return (
     <div>
       <AdminPageHeader
+        eyebrow="Settings"
         title="Account"
         description="Your admin profile and password."
       />
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div className="panel">
+      <div className="grid gap-5 lg:grid-cols-2">
+        <div className="admin-panel">
           <h2 className="font-display text-lg font-bold text-navy">Profile</h2>
-          <dl className="mt-4 space-y-3 text-sm">
-            <div>
-              <dt className="text-xs font-bold uppercase tracking-wider text-muted">Name</dt>
+          <dl className="mt-5 space-y-4 text-sm">
+            <div className="rounded-xl border border-line bg-[#f8fbfe] px-4 py-3">
+              <dt className="admin-label !mb-1">Name</dt>
               <dd className="font-semibold text-navy">{admin?.name}</dd>
             </div>
-            <div>
-              <dt className="text-xs font-bold uppercase tracking-wider text-muted">Email</dt>
+            <div className="rounded-xl border border-line bg-[#f8fbfe] px-4 py-3">
+              <dt className="admin-label !mb-1">Email</dt>
               <dd className="font-semibold text-navy">{admin?.email}</dd>
             </div>
-            <div>
-              <dt className="text-xs font-bold uppercase tracking-wider text-muted">Role</dt>
-              <dd className="font-semibold text-navy">{admin?.role}</dd>
+            <div className="rounded-xl border border-line bg-[#f8fbfe] px-4 py-3">
+              <dt className="admin-label !mb-1">Role</dt>
+              <dd>
+                <span className="admin-badge admin-badge-ok">{admin?.role}</span>
+              </dd>
             </div>
           </dl>
         </div>
 
-        <form onSubmit={onSubmit} className="panel space-y-3">
+        <form onSubmit={onSubmit} className="admin-panel space-y-3.5">
           <h2 className="font-display text-lg font-bold text-navy">Change password</h2>
           {error ? <Alert>{error}</Alert> : null}
           {info ? <Alert tone="success">{info}</Alert> : null}
-          <input
-            type="password"
-            required
-            className={fieldClass}
-            placeholder="Current password"
-            value={currentPassword}
-            onChange={(e) => setCurrentPassword(e.target.value)}
-          />
-          <input
-            type="password"
-            required
-            minLength={8}
-            className={fieldClass}
-            placeholder="New password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-          />
-          <input
-            type="password"
-            required
-            minLength={8}
-            className={fieldClass}
-            placeholder="Confirm new password"
-            value={confirm}
-            onChange={(e) => setConfirm(e.target.value)}
-          />
+          <label>
+            <span className="admin-label">Current password</span>
+            <input
+              type="password"
+              required
+              className="admin-field"
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+            />
+          </label>
+          <label>
+            <span className="admin-label">New password</span>
+            <input
+              type="password"
+              required
+              minLength={8}
+              className="admin-field"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+            />
+          </label>
+          <label>
+            <span className="admin-label">Confirm new password</span>
+            <input
+              type="password"
+              required
+              minLength={8}
+              className="admin-field"
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+            />
+          </label>
           <button type="submit" className="btn btn-primary" disabled={busy}>
-            {busy ? "Saving…" : "Update password"}
+            {busy ? <Loader variant="button" label="Saving…" /> : "Update password"}
           </button>
         </form>
       </div>

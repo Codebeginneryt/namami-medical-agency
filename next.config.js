@@ -1,4 +1,10 @@
 /** @type {import('next').NextConfig} */
+const backendUrl = (
+  process.env.BACKEND_URL ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:4000"
+).replace(/\/$/, "");
+
 const nextConfig = {
   reactStrictMode: true,
   trailingSlash: false,
@@ -16,6 +22,41 @@ const nextConfig = {
   },
   compress: true,
   poweredByHeader: false,
+  async rewrites() {
+    // Same-origin proxy → backend (browser never cross-origin → no CORS)
+    // Keep /api/contact and /api/catalog on this Next app
+    return [
+      {
+        source: "/api/auth/:path*",
+        destination: `${backendUrl}/api/auth/:path*`,
+      },
+      {
+        source: "/api/admin/:path*",
+        destination: `${backendUrl}/api/admin/:path*`,
+      },
+      {
+        source: "/api/products",
+        destination: `${backendUrl}/api/products`,
+      },
+      {
+        source: "/api/products/:path*",
+        destination: `${backendUrl}/api/products/:path*`,
+      },
+      {
+        source: "/api/categories",
+        destination: `${backendUrl}/api/categories`,
+      },
+      {
+        source: "/api/categories/:path*",
+        destination: `${backendUrl}/api/categories/:path*`,
+      },
+      {
+        // Avoid clashing with local Next /api/catalog
+        source: "/api/remote-catalog",
+        destination: `${backendUrl}/api/catalog`,
+      },
+    ];
+  },
   headers: async () => [
     {
       source: "/products/:path*",

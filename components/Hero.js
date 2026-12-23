@@ -133,7 +133,7 @@ export default function Hero({ slides }) {
                 blurDataURL={current.blurDataURL || HERO_BLUR}
                 className="object-cover transition duration-500 hover:scale-[1.02]"
               />
-              <div className="absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-2.5 rounded-xl border border-line/95 bg-white/96 px-3.5 py-2.5 shadow-[0_10px_24px_rgba(16,56,96,0.1)] backdrop-blur-sm">
+              {/* <div className="absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-2.5 rounded-xl border border-line/95 bg-white/96 px-3.5 py-2.5 shadow-[0_10px_24px_rgba(16,56,96,0.1)] backdrop-blur-sm">
                 <span className="grid h-7 w-7 place-items-center rounded-full bg-[#e8f7ee] text-[#1f9d57]">
                   <IconCheck size={14} />
                 </span>
@@ -145,7 +145,7 @@ export default function Hero({ slides }) {
                     {current.category} · View details
                   </span>
                 </div>
-              </div>
+              </div> */}
             </Link>
           </div>
 

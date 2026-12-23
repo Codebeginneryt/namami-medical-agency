@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import CatalogBrowser from "@/components/CatalogBrowser";
+import Loader from "@/components/Loader";
 import { siteConfig } from "@/data/site";
 
 export const metadata = {
@@ -33,7 +34,9 @@ export default function CatalogPage() {
 
       <section className="section-pad">
         <div className="container-site">
-          <Suspense fallback={<p>Loading catalogue…</p>}>
+          <Suspense
+            fallback={<Loader variant="panel" label="Loading catalogue…" />}
+          >
             <CatalogBrowser />
           </Suspense>
         </div>

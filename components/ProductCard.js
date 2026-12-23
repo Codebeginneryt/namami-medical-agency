@@ -4,7 +4,7 @@ import Image from "next/image";
 export default function ProductCard({ product, priority = false }) {
   return (
     <Link
-      href={`/products/${product.id}`}
+      href={`/products/${encodeURIComponent(product.slug || product.sku || product.id)}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition duration-300 hover:-translate-y-1 hover:border-[#b9cfe3] hover:shadow-card"
     >
       <div className="relative aspect-square overflow-hidden bg-gradient-to-br from-[#eaf2f8] to-[#f7fafc]">

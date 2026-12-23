@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Loader from "@/components/Loader";
 
 const PAGE_SIZE = 40;
 
@@ -23,13 +24,9 @@ export default function CatalogBrowser() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const apiBase = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(
-        /\/$/,
-        "",
-      );
       try {
-        // Prefer backend item_list API (same { meta, companies, items } shape)
-        let res = await fetch(`${apiBase}/api/catalog`, {
+        // Same-origin proxy → backend /api/catalog (no CORS)
+        let res = await fetch("/api/remote-catalog", {
           headers: { Accept: "application/json" },
           signal: AbortSignal.timeout(15000),
         });
@@ -138,8 +135,8 @@ export default function CatalogBrowser() {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-3.5">
-                    Loading item list…
+                  <td colSpan={5} className="px-4 py-6">
+                    <Loader label="Loading item list…" />
                   </td>
                 </tr>
               ) : pageItems.length === 0 ? (

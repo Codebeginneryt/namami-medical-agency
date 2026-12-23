@@ -8,6 +8,7 @@ import {
   IconMail,
   IconPhone,
   IconPin,
+  IconShield,
   navIcons,
 } from "@/components/Icons";
 
@@ -60,6 +61,15 @@ export default function Footer() {
                   </li>
                 );
               })}
+              <li>
+                <Link
+                  href="/admin/login"
+                  className="inline-flex items-center gap-2 text-[0.92rem] text-white/70 hover:text-white"
+                >
+                  <IconShield size={14} />
+                  Admin Portal
+                </Link>
+              </li>
             </ul>
           </div>
 
